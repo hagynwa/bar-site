@@ -15,21 +15,18 @@ MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יו�
 # ---------------------------------------------------------------- the timeline (drawn to scale, time runs right to left)
 ROWS = [
     ("מטה והכנות", "2026-12-01", "2026-12-31", ""),
-    ("מסיבות חנוכה: פיילוט", "2026-12-05", "2026-12-12", ""),
     ("סקרי פתיחה וחוגי בית", "2027-01-03", "2027-01-20", ""),
-    ("השמשות", "2027-01-17", "2027-01-21", ""),
+    ("השמש הצהובה", "2027-01-17", "2027-01-21", ""),
     ("פרקים 1 עד 4", "2027-01-21", "2027-02-11", "ep"),
-    ("נטיעות ט\"ו בשבט, וערכה לכל בית", "2027-01-22", "2027-01-22", ""),
-    ("100 שעות חצר", "2027-01-22", "2027-04-08", ""),
+    ("נטיעות ט\"ו בשבט", "2027-01-22", "2027-01-22", ""),
+    ("רוב הפרסום הממומן", "2027-01-21", "2027-02-28", ""),
     ("שבוע הקופסה", "2027-02-07", "2027-02-13", ""),
-    ("דרור: ערב הורים", "2027-02-16", "2027-02-16", "dror"),
+    ("דרור: ילדים בבוקר, הורים בערב", "2027-02-16", "2027-02-16", "dror"),
     ("פרקים 5 עד 7", "2027-02-25", "2027-03-11", "ep"),
     ("שבוע ההורים", "2027-03-07", "2027-03-13", ""),
     ("אסיפות הכיתה", "2027-03-14", "2027-03-25", ""),
-    ("דרור: הורים וילדים", "2027-03-16", "2027-03-16", "dror"),
-    ("פורים", "2027-03-23", "2027-03-23", ""),
     ("פרק 8 ומבצע החתימות", "2027-03-25", "2027-04-08", "ep"),
-    ("טקס החתימה", "2027-04-08", "2027-04-08", "go"),
+    ("טקס החתימה וקיר המייסדים", "2027-04-08", "2027-04-08", "go"),
     ("שומרים", "2027-04-11", "2027-04-30", ""),
 ]
 T0, T1 = dt.date(2026, 12, 1), dt.date(2027, 5, 1)
@@ -153,6 +150,9 @@ main > p, main > ul, main > ol { max-width: 70ch; }
 ul, ol { margin: 12px 0; padding-inline-start: 24px; }
 li { margin: 6px 0; }
 strong { font-weight: 600; }
+blockquote { margin: 16px 0 22px; padding: 18px 24px; background: var(--sun-soft); border: 1px solid var(--sun); border-radius: 12px; max-width: 70ch; }
+blockquote p:first-child { font-family: var(--display); font-size: 20px; }
+blockquote ol { margin: 8px 0; }
 .table-wrap { overflow-x: auto; margin: 16px 0 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 th, td { text-align: right; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
@@ -162,7 +162,7 @@ td:first-child { font-weight: 500; }
 /* timeline */
 .gantt { margin: 16px 0 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
 .gantt-in { min-width: 720px; padding: 14px 16px 6px; }
-.g-row { display: grid; grid-template-columns: 210px 170px 1fr; align-items: center; gap: 10px; min-height: 30px; font-size: 14.5px; }
+.g-row { display: grid; grid-template-columns: 236px 170px 1fr; align-items: center; gap: 10px; min-height: 30px; font-size: 14.5px; }
 .g-name { font-weight: 500; }
 .g-when { color: var(--muted); font-size: 13.5px; }
 .g-go .g-name, .g-go .g-when { font-weight: 700; color: var(--ink); }
