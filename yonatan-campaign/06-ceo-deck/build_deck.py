@@ -53,13 +53,14 @@ def en(text):
     return f'<span dir="ltr">{text}</span>'
 
 
-SLIDES = []
+SLIDES = {}
+KEYS = ["cover", "gate", "sleep", "class", "lecture", "journey", "teasers", "hall", "pact", "purchase", "channels", "guerrilla", "research", "result", "open", "budget", "ask"]
 
 
-def slide(body, cls="", notes=""):
-    n = len(SLIDES) + 1
-    foot = "" if "cover" in cls else f'<div class="foot"><span class="brandmark">{mark(54)}<b>עוד קצת ילדות</b></span><span class="pg">{n}</span></div>'
-    SLIDES.append(f'<section class="frame{" on" if n == 1 else ""}" id="s{n}" aria-label="שקף {n}"><div class="slide {cls}">{body}{foot}</div></section>')
+def slide(body, cls="", key=None):
+    """Keep a slide under a key; the page is assembled later in ORDER, which also numbers the slides."""
+    key = key or KEYS[len([k for k in SLIDES if k in KEYS])]
+    SLIDES[key] = (body, cls)
 
 
 # ------------------------------------------------------------------ 1 · cover
@@ -95,7 +96,7 @@ pocket = f'''<svg viewBox="0 0 760 500" aria-hidden="true"><g filter="url(#torn)
 <g transform="translate(380 190)">{chips}</g></svg>'''
 slide(f'''
 <div class="pad">
-  <h2 class="mega fx up">לשער של צופים יש שומר.<br><span class="yl">לכיס של הילד אין.</span></h2>
+  <h2 class="mega fx up">בשער של צופים יש תמיד שומר.<br><span class="yl">בכיס של הילד אין.</span></h2>
   <div class="pair">
     <figure class="fx up" style="--d:.5s">{gate}<figcaption>בשער עוצרים כל מי שנכנס</figcaption></figure>
     <figure class="fx up" style="--d:1.1s">{pocket}<figcaption>דרך הכיס נכנס כל העולם</figcaption></figure>
@@ -166,15 +167,16 @@ slide(f'''
     <p class="src miss fx up" style="--d:1.2s">חסר מקור ישיר: לא מצאנו מחקר שמשווה הרצאה בודדת לקמפיין מתמשך.</p>
   </div>
   <div class="vis">
-    <svg class="chart" viewBox="0 0 900 600" role="img" aria-label="המחשה: הרצאה בלבד יוצרת שיא קצר שדועך, ומסלול שלם עולה בהדרגה עד לאמנה">
+    <svg class="chart" viewBox="0 0 900 600" direction="ltr" role="img" aria-label="המחשה: הרצאה בלבד יוצרת שיא קצר שדועך. בקמפיין מלא תשומת הלב עולה עם הטיזרים, קופצת אחרי ההרצאה, מגיעה לשיא בחתימה על האמנה, יורדת מעט, ונשארת גבוהה">
       <path d="M70 40 V520 H870" fill="none" stroke="#0F2147" stroke-width="5" stroke-linecap="round" filter="url(#rough)"/>
-      <path class="draw l1" pathLength="1" d="M870 500 H640 C610 500 606 150 580 150 C548 150 520 470 300 492 L80 500" fill="none" stroke="#DD3B40" stroke-width="9" stroke-linecap="round"/>
-      <path class="draw l2" pathLength="1" d="M870 500 C800 500 780 440 720 430 S640 330 580 320 S480 300 420 230 S300 130 80 110" fill="none" stroke="#4E9A1E" stroke-width="9" stroke-linecap="round"/>
-      <g class="fx pop" style="--d:2.2s"><circle cx="720" cy="430" r="16" fill="#4E9A1E"/><circle cx="580" cy="320" r="16" fill="#4E9A1E"/><circle cx="420" cy="230" r="16" fill="#4E9A1E"/><circle cx="80" cy="110" r="22" fill="#FECC0C" stroke="#0F2147" stroke-width="4"/></g>
+      <path d="M852 506 L874 520 L852 534" fill="none" stroke="#0F2147" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw l1" pathLength="1" d="M80 500 H330 C356 500 360 150 384 150 C412 150 430 470 620 492 L860 500" fill="none" stroke="#DD3B40" stroke-width="9" stroke-linecap="round"/>
+      <path class="draw l2" pathLength="1" d="M80 500 C150 500 190 452 240 440 S340 404 376 392 C392 386 388 304 404 292 S520 190 610 160 C690 140 770 214 860 226" fill="none" stroke="#4E9A1E" stroke-width="9" stroke-linecap="round"/>
+      <g class="fx pop" style="--d:2.2s"><circle cx="240" cy="440" r="16" fill="#4E9A1E"/><circle cx="404" cy="292" r="16" fill="#4E9A1E"/><circle cx="610" cy="160" r="22" fill="#FECC0C" stroke="#0F2147" stroke-width="4"/><circle cx="860" cy="226" r="16" fill="#4E9A1E"/></g>
       <g font-family="Rubik, Arial, sans-serif" font-size="27" fill="#0F2147" text-anchor="middle">
-        <text x="790" y="408">טיזרים</text><text x="668" y="300">הרצאה</text><text x="486" y="204">אמנה</text>
-        <text x="470" y="138" fill="#DD3B40" font-weight="600">הרצאה בלבד</text><text x="210" y="84" fill="#3C7A12" font-weight="600">מסלול שלם</text>
-        <text x="470" y="566" fill="#5A6482" font-size="24">הזמן, מימין לשמאל</text>
+        <text x="196" y="408">טיזרים</text><text x="292" y="336">הרצאה</text><text x="610" y="118">חתימה על האמנה</text>
+        <text x="250" y="140" fill="#DD3B40" font-weight="600">הרצאה בלבד</text><text x="770" y="282" fill="#3C7A12" font-weight="600">קמפיין מלא</text>
+        <text x="470" y="566" fill="#5A6482" font-size="24">הזמן</text>
         <text x="40" y="290" fill="#5A6482" font-size="24" transform="rotate(-90 40 290)">תשומת הלב של ההורים</text>
       </g>
     </svg>
@@ -211,7 +213,7 @@ slide(f'''
     <ul class="points">
       <li class="fx up" style="--d:.5s"><b>סרטון של 40 שניות,</b> פעם בשבוע, בקבוצות ההורים</li>
       <li class="fx up" style="--d:.7s"><b>שמש צהובה</b> שמופיעה ברחובות, בלי הסבר</li>
-      <li class="fx up" style="--d:.9s"><b>שלט בשער:</b> "לשער יש שומר. לכיס של הילד אין."</li>
+      <li class="fx up" style="--d:.9s"><b>שלט בשער:</b> "בשער יש תמיד שומר. בכיס של הילד אין."</li>
     </ul>
     <p class="fx pop" style="--d:1.3s">{stamp("הסרטון הראשון כבר מוכן", "ok")}</p>
   </div>
@@ -251,7 +253,7 @@ slide(f'''
       <div class="stage"><span class="screenbox">{mark(120)}</span><span class="lectern"></span></div>
       <div class="seats">{seats}</div>
     </div>
-    <p class="src center">ערב הורים עם ד"ר דרור קריקון · היעד המוצע: 200 הורים באולם</p>
+    <p class="src center">ערב הורים עם ד"ר דרור קריקון · היעד המוצע: 200 הורים באולם<br>ובאותו שבוע, הרצאה שלו לתלמידי ד'-ו' בבית הספר</p>
   </div>
 </div>''')
 
@@ -266,10 +268,10 @@ slide(f'''
     <h2 class="fx up" style="--d:.15s">האמנה הופכת <span class="hl">"אני" ל"אנחנו"</span></h2>
     <div class="paper pact fx up" style="--d:.6s"><i class="tape"></i>
       <p class="pt">אמנת עוד קצת ילדות</p>
-      <p>לא נקנה לילד שלנו טלפון חכם לפני סוף כיתה&nbsp;___.</p>
+      <p>לא נקנה לילד שלנו טלפון חכם לפני סוף כיתה ו'.</p>
       <p>ההתחייבות בתוקף רק כש<b>חצי מהורי השכבה</b> חתמו.</p>
     </div>
-    <p class="fx pop" style="--d:1.2s">{stamp("פתוח: עד איזו כיתה, ומי חותם")}</p>
+    <p class="fx pop" style="--d:1.2s">{stamp("פתוח: אילו שכבות חותמות")}</p>
   </div>
   <div class="vis">
     <svg class="lanes" viewBox="0 0 830 540" role="img" aria-label="המחשה: בכל שכבה שמש שעולה עם מספר החותמים, עד מעל לקו של חמישים אחוזים">
@@ -397,8 +399,8 @@ slide(f'''
 </div>''')
 
 # ------------------------------------------------------------------ 15 · open decisions
-O = [("עד איזו כיתה מחכים", "סוף ו' או סוף ז'"), ("מי חותם", "אילו שכבות, ומה הרף"), ("רכישה מרוכזת", "כן או לא, ואיזה מכשירים"),
-     ("הצ'אטבוט", "מה הוא עושה, ומי מפעיל"), ("התאריכים", "ערב ההורים ומועד החתימה"), ("התקציב", "כמה, ומאילו מקורות")]
+O = [("מי חותם", "אילו שכבות, ומה הרף"), ("במי מתמקדים השנה", "השכבות שבהן הכי אפקטיבי להשפיע"), ("רכישה מרוכזת", "כן או לא, ואיזה מכשירים"),
+     ("הצ'אטבוט", "מי מפתח, ומי מפעיל"), ("התאריכים", "ערב ההורים ומועד החתימה"), ("התקציב", "כמה, ומאילו מקורות")]
 oc = "".join(f'<div class="paper open fx up" style="--d:{.4 + i * .15:.2f}s;--r:{r}deg"><i class="tape"></i><span class="q">?</span><h3>{t}</h3><p>{d}</p></div>' for i, ((t, d), r) in enumerate(zip(O, [-1.5, 1, -1, 1.5, -1, 1])))
 slide(f'''
 <div class="pad">
@@ -424,15 +426,169 @@ slide(f'''
 </div>''')
 
 # ------------------------------------------------------------------ 17 · the ask
-A = [("1", "גיבוי", "הקמפיין יוצא בברכת היישוב"), ("2", "ערוצים", "ערוצי המזכירות, ואישור לשילוט"), ("3", "דלתות", "עזרה בגיוס התקציב, מול המועצה וגורמים נוספים")]
+A = [("1", "גיבוי", "הקמפיין יוצא בברכת היישוב"), ("2", "ערוצים", "ערוצי המזכירות, ואישור לשילוט"), ("3", "דלתות", "עזרה בגיוס, מול המועצה וגורמים נוספים"), ("4", "השתתפות", "סכום מהיישוב לתקציב הקמפיין: כ-10,000 ₪")]
 ac = "".join(f'<div class="paper ask fx up" style="--d:{.5 + i * .3:.1f}s"><i class="tape"></i><span class="n">{n}</span><h3>{t}</h3><p>{d}</p></div>' for i, (n, t, d) in enumerate(A))
 slide(f'''
 <div class="pad">
   <p class="kicker fx up">הבקשה</p>
-  <h2 class="fx up" style="--d:.15s">שלושה דברים שאנחנו <span class="hl">מבקשים מהמזכירות</span></h2>
-  <div class="asks">{ac}</div>
+  <h2 class="fx up" style="--d:.15s">ארבעה דברים שאנחנו <span class="hl">מבקשים מהמזכירות</span></h2>
+  <div class="asks four">{ac}</div>
   <div class="closing fx up" style="--d:1.6s">{logo("end")}</div>
 </div>''', "last")
+
+# NEW-SLIDES-BEGIN
+# ------------------------------------------------------------------ more cheap guerrilla ideas
+IDEAS = [
+    ("מדבקה על כל חבילה", "בנקודת הדואר: \"חיכיתם לחבילה? גם לסמארטפון אפשר לחכות\"", "#FECC0C"),
+    ("בלונים צהובים על הרכבים", "בוקר אחד, על המראה של כל רכב ביישוב", "#F08A3C"),
+    ("קלאס בגיר על המדרכות", "הילדים מציירים, והשמש של הקמפיין בסוף המסלול", "#8CC63F"),
+    ("תליון על ידית הדלת", "לכל בית: \"מה הילד שלכם עושה אחר הצהריים?\"", "#55C3F0"),
+    ("מדבקה על שקית החלה", "במכולת, בכל יום שישי: שאלה אחת לשולחן", "#C98BD9"),
+    ("סטיקרים לוואטסאפ", "חבילת סטיקרים של הקמפיין, לקבוצות ההורים", "#4E9A1E"),
+    ("מכתב בתיק של הילד", "כל ילד כותב להורים מה הוא רוצה לעשות איתם", "#DD3B40"),
+    ("סרט צהוב על שער בית הספר", "כל חתימה על האמנה מוסיפה סרט", "#FECC0C"),
+    ("שלט בגן השעשועים", "\"כאן משחקים. הטלפון מחכה בתיק\"", "#F08A3C"),
+    ("חפשו את השמש", "משחק חיפוש לילדים: 20 שמשות מוסתרות ביישוב", "#8CC63F"),
+]
+ideas = "".join(f'<div class="idea fx pop" style="--d:{.4 + i * .12:.2f}s;--c:{c};--r:{[-2, 1.5, -1, 2, -1.5][i % 5]}deg"><span class="dot">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d, c) in enumerate(IDEAS))
+slide(f'''
+<div class="pad">
+  <p class="kicker fx up">גרילה · עוד רעיונות</p>
+  <h2 class="fx up" style="--d:.15s">ועוד עשרה רעיונות <span class="hl">שעולים כמעט כלום</span></h2>
+  <div class="ideas">{ideas}</div>
+  <p class="src fx up" style="--d:1.9s">רעיונות לבחירה, לא רשימת משימות. כל מה שמוצב במרחב הציבורי יתואם מראש עם המזכירות.</p>
+</div>''', key="more")
+
+# ------------------------------------------------------------------ logistics: removing the excuses
+EXC = [
+    ("אין לי זמן לחפש טלפון בסיסי", "הזמנה מרוכזת מהאתר: מכשיר שנבדק, מחיר קבוצתי, איסוף ביישוב", True),
+    ("אני לא יודע מה נכון", "המחקר כבר נעשה: סרטון של 40 שניות, ומקור לכל טענה", False),
+    ("מה אני עונה לילד?", "דף תשובות מוכן, וצ'אטבוט בוואטסאפ", False),
+    ("אין לי איך להגיע להרצאה", "מתנדב שמתאם ומזכיר, ושמרטפייה לילדים", False),
+    ("אבל קבוצת הכיתה", "ההודעות עוברות להורים, ודף קשר מודפס לכל כיתה", False),
+    ("אין לי כוח לטפסים", "חתימה על האמנה בדקה, בקישור אחד", False),
+    ("אין לי מה להעלות", "למשפיעניות ולשגרירים: סרטונים, תבניות ודף עובדות מוכנים", False),
+    ("זו עוד עבודה בשבילנו", "למזכירות ולבית הספר: הצוות מפיק, מארגן ומביא הכול מוכן", False),
+]
+exc = "".join(f'<div class="exc fx up" style="--d:{.4 + i * .14:.2f}s"><p class="say"><span class="strike" style="--i:{i}">"{q}"</span></p><p class="do">{a}{" &nbsp;" + stamp("אולי") if maybe else ""}</p></div>' for i, (q, a, maybe) in enumerate(EXC))
+slide(f'''
+<div class="pad">
+  <p class="kicker fx up">תחנה 4 · לוגיסטיקה</p>
+  <h2 class="fx up" style="--d:.15s">"אנחנו לוקחים מכם <span class="hl">את העול"</span></h2>
+  <p class="lead fx up" style="--d:.3s">הצוות מוריד מראש כל תירוץ לוגיסטי שיכול לעכב הורה, שותף או מוסד.</p>
+  <div class="excs">{exc}</div>
+  <p class="src fx up" style="--d:1.8s">טלפון בסיסי החל מ-172 ₪ · בדיקת מחירים בחנויות בארץ, נובמבר 2026 · השמרטפייה תלויה בתיאום עם הסניף</p>
+</div>''', key="logistics")
+
+# ------------------------------------------------------------------ the WhatsApp chatbot
+CHAT = [("q", "הבן שלי בכיתה ד' אומר שלכולם יש. מה עונים?"), ("a", "שלושה משפטים שעובדים, ומה אומר המחקר. 20 שניות קריאה ↓"),
+        ("q", "איזה טלפון בסיסי כדאי?"), ("a", "שלושה מכשירים שבדקנו, החל מ-172 ₪. להזמנה מרוכזת: הקישור"),
+        ("q", "מתי ההרצאה?"), ("a", "אשלח לך תזכורת יום לפני. רוצה שמתנדב יתאם איתך הגעה?")]
+chat = "".join(f'<p class="bub {k} fx pop" style="--d:{.7 + i * .55:.2f}s">{t}</p>' for i, (k, t) in enumerate(CHAT))
+slide(f'''
+<div class="pad split">
+  <div class="txt">
+    <p class="kicker fx up">ערוץ חדש &nbsp;{stamp("רעיון לפיתוח")}</p>
+    <h2 class="fx up" style="--d:.15s">צ'אטבוט בוואטסאפ: <span class="hl">תשובה לכל הורה, בכל שעה</span></h2>
+    <ul class="points">
+      <li class="fx up" style="--d:.5s">עונה <b>רק מתוך החומר של הקמפיין,</b> ועם מקור</li>
+      <li class="fx up" style="--d:.7s">שאלה קשה עוברת <b>למתנדב אנושי</b></li>
+      <li class="fx up" style="--d:.9s">שולח <b>תזכורות</b> להרצאה ולחתימה</li>
+      <li class="fx up" style="--d:1.1s">מראה לנו <b>מה באמת מטריד</b> את ההורים</li>
+    </ul>
+    <p class="src fx up" style="--d:1.4s">פתוח: מי מפתח ומפעיל, וכמה זה עולה. השיחה משמאל היא המחשה.</p>
+  </div>
+  <div class="vis">
+    <div class="phone chatphone fx pop" style="--d:.3s"><div class="screen">
+      <div class="chathead">{mark(58)}<b>עוד קצת ילדות</b></div>
+      <div class="chat">{chat}</div>
+    </div></div>
+  </div>
+</div>''', key="chatbot")
+
+# ------------------------------------------------------------------ resources that are not money
+PEOPLE = [
+    ("צוות נחשון של בני עקיבא", "כוח השטח: תולים, מחלקים ומפעילים את הילדים", "#4E9A1E", 7),
+    ("הנהגת ההורים", "מובילה את המהלך, עם שגרירים בכל כיתה", "#0F2147", 6),
+    ("יוצרי תוכן מהיישוב", "סרטונים, צילום ועריכה, בהתנדבות", "#DD3B40", 4),
+    ("משפיעניות היישוב", "קול מוכר שמגיע לכל בית", "#F08A3C", 3),
+    ("צוות בית הספר", "הדרך לכל הורה עוברת דרך הילדים והמחנכות", "#6B5AA6", 6),
+    ("אנשי מקצוע מהיישוב", "רופאים, יועצות ואנשי הייטק: ידע, אתר וצ'אטבוט", "#55A7D9", 4),
+]
+
+
+def heads(n, c):
+    return "".join(f'<i style="--c:{c};--i:{k}"></i>' for k in range(n))
+
+
+ppl = "".join(f'<div class="crew paper fx up" style="--d:{.4 + i * .16:.2f}s"><i class="tape"></i><div class="heads">{heads(n, c)}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d, c, n) in enumerate(PEOPLE))
+slide(f'''
+<div class="pad">
+  <p class="kicker fx up">משאבים שאינם כסף</p>
+  <h2 class="fx up" style="--d:.15s">המשאב הגדול שלנו הוא לא כסף. <span class="hl">הוא אנשים.</span></h2>
+  <div class="crews">{ppl}</div>
+  <p class="src fx up" style="--d:1.6s">הפקת הסרטונים, בניית האתר והתפעול נעשים בהתנדבות. לכן התקציב קטן.</p>
+</div>''', key="people")
+
+# ------------------------------------------------------------------ the multi-year view
+grades = "".join(f'<div class="grade{" hot" if g == "ה" else ""} fx up" style="--d:{1.0 + i * .12:.2f}s;--h:{70 + i * 34}px"><b>{g}\'</b></div>' for i, g in enumerate("אבגדהו"))
+slide(f'''
+<div class="pad">
+  <p class="kicker fx up">ראייה רב-שנתית</p>
+  <h2 class="fx up" style="--d:.15s">זה לא מבצע חד-פעמי. <span class="hl">זה הרגל של יישוב.</span></h2>
+  <div class="years">
+    <div class="paper year fx up" style="--d:.4s"><i class="tape"></i><p class="when">השנה</p><h3>קמפיין מלא</h3><p>סרטונים, הרצאה ואמנה. המאמץ ממוקד בשכבות שבהן הכי אפקטיבי להשפיע.</p></div>
+    <div class="paper year fx up" style="--d:.6s"><i class="tape"></i><p class="when">בכל שנה</p><h3>סבב קצר וקל</h3><p>שכבה חדשה מצטרפת לאמנה, ערב הורים אחד, ורענון של הסרטונים.</p></div>
+    <div class="paper year hot fx up" style="--d:.8s"><i class="tape"></i><p class="when">הרגע הקריטי</p><h3>לפני הקנייה</h3><p>למשל בכיתה ה'. שם מתקבלת ההחלטה, ושם מרכזים את המאמץ בכל שנה.</p></div>
+    <div class="ladder" aria-label="המחשה: השכבות מא' עד ו', עם הדגשה של כיתה ה'">
+      <div class="steps">{grades}<span class="finish fx pop" style="--d:2s">{mark(96)}<small>סוף ו'</small></span></div>
+      <p class="src center">המחשה. {stamp("פתוח: באילו שכבות מתמקדים")}</p>
+    </div>
+  </div>
+</div>''', key="years")
+# ------------------------------------------------------------------ the harms: an overview and two detail slides
+# HARMS holds only findings checked against the paper (see research/harms-evidence.md). Each entry: statement, source line.
+HARMS = json.load(open(os.path.join(HERE, "harms.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "harms.json")) else None
+FAM_ICON = {
+    "social": '<svg viewBox="0 0 60 60" width="60"><circle cx="20" cy="22" r="10" fill="#F08A3C"/><circle cx="42" cy="22" r="10" fill="#6B5AA6"/><path d="M4 52 q16 -26 32 0z" fill="#F08A3C"/><path d="M26 52 q16 -26 32 0z" fill="#6B5AA6"/></svg>',
+    "cognitive": '<svg viewBox="0 0 60 60" width="60"><path d="M30 6 a18 18 0 0 1 10 33 v9 h-20 v-9 a18 18 0 0 1 10 -33z" fill="#FECC0C" stroke="#0F2147" stroke-width="3"/><path d="M23 54 h14" stroke="#0F2147" stroke-width="4" stroke-linecap="round"/></svg>',
+    "emotional": '<svg viewBox="0 0 60 60" width="60"><path d="M30 52 C6 34 8 12 22 12 c5 0 8 4 8 7 c0 -3 3 -7 8 -7 c14 0 16 22 -8 40z" fill="#DD3B40"/><path d="M26 22 l6 8 l-6 6 l5 8" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "body": '<svg viewBox="0 0 60 60" width="60"><path d="M44 8 a22 22 0 1 0 8 34 a18 18 0 0 1 -8 -34z" fill="#0F2147"/><circle cx="20" cy="18" r="3" fill="#FECC0C"/><circle cx="12" cy="32" r="2" fill="#FECC0C"/></svg>',
+}
+if HARMS:
+    fam = {f["key"]: f for f in HARMS["families"]}
+    over = "".join(f'<div class="hcard paper fx up" style="--d:{.5 + i * .18:.2f}s"><i class="tape"></i><span class="hic">{FAM_ICON[k]}</span><h3>{fam[k]["name"]}</h3><p>{fam[k]["summary"]}</p></div>' for i, k in enumerate(["social", "cognitive", "emotional", "body"]))
+    slide(f"""
+<div class="pad split">
+  <div class="txt">
+    <p class="kicker fx up">הבעיה · מה המחקר מצא</p>
+    <h2 class="fx up" style="--d:.15s">הנזק לא נגמר בשינה. <span class="hl">הוא נוגע בכל תחום בחיי הילד.</span></h2>
+    <div class="hgrid">{over}</div>
+  </div>
+  <div class="vis">
+    <div class="photo fx pop" style="--d:.3s"><i class="tape"></i><i class="tape t2"></i>
+      <video data-auto muted loop playsinline preload="metadata" poster="media/night-poster.jpg" width="405" height="720" aria-label="קטע מפרק 1: ילד במיטה עם טלפון דולק">
+        <source src="media/night.mp4" type="video/mp4"><source src="media/night.webm" type="video/webm"></video>
+      <span class="cap">מתוך פרק 1 של הקמפיין</span>
+    </div>
+  </div>
+</div>""", key="harms")
+
+    def findings(k, d0):
+        f = fam[k]
+        rows = "".join(f'<div class="find fx up" style="--d:{d0 + j * .2:.2f}s"><p class="what">{x["text"]}</p><p class="src">{x["source"]}</p></div>' for j, x in enumerate(f["findings"]))
+        return f'<div class="fam"><div class="famhead fx up" style="--d:{d0 - .2:.2f}s"><span class="hic">{FAM_ICON[k]}</span><h3>{f["name"]}</h3></div>{rows}</div>'
+
+    for key, (a, b), title in [("harms2", ("social", "emotional"), HARMS["titles"][0]), ("harms3", ("cognitive", "body"), HARMS["titles"][1])]:
+        slide(f"""
+<div class="pad">
+  <p class="kicker fx up">הבעיה · הנזקים המרכזיים</p>
+  <h2 class="fx up" style="--d:.15s;font-size:66px">{title}</h2>
+  <div class="fams">{findings(a, .5)}{findings(b, .7)}</div>
+  <p class="src fx up" style="--d:2s">{HARMS["note"]}</p>
+</div>""", key=key)
+
+# NEW-SLIDES-END
 
 # ------------------------------------------------------------------ the page
 CSS = open(os.path.join(HERE, "deck.css"), encoding="utf-8").read()
@@ -442,9 +598,19 @@ DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <filter id="torn" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
 <filter id="wob" x="-6%" y="-20%" width="112%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 </defs></svg>'''
+ORDER = ["cover", "gate", "harms", "harms2", "harms3", "class", "lecture", "journey", "teasers", "guerrilla", "more", "hall", "pact", "logistics",
+         "channels", "chatbot", "people", "research", "result", "years", "open", "budget", "ask"]
+missing = [k for k in ORDER if k not in SLIDES]
+if missing:
+    print("not built yet:", missing)
+FRAMES = []
+for n, key in enumerate([k for k in ORDER if k in SLIDES], 1):
+    body, cls = SLIDES[key]
+    foot = "" if "cover" in cls else f'<div class="foot"><span class="brandmark">{mark(54)}<b>עוד קצת ילדות</b></span><span class="pg">{n}</span></div>'
+    FRAMES.append(f'<section class="frame{" on" if n == 1 else ""}" id="s{n}" data-key="{key}" aria-label="שקף {n}"><div class="slide {cls}">{body}{foot}</div></section>')
 HUD = f'''<nav class="hud" aria-label="ניווט במצגת">
 <button id="next" type="button" aria-label="השקף הבא">הבא</button>
-<span id="count" aria-live="polite">1 / {len(SLIDES)}</span>
+<span id="count" aria-live="polite">1 / {len(FRAMES)}</span>
 <button id="prev" type="button" aria-label="השקף הקודם">הקודם</button>
 <button id="full" type="button" aria-label="מסך מלא">מסך מלא</button>
 </nav><div class="bar" aria-hidden="true"><i id="prog"></i></div>'''
@@ -456,7 +622,7 @@ page = f'''<title>עוד קצת ילדות למזכירות</title>
 </style>
 {DEFS}
 <main class="deck" id="deck">
-{"".join(SLIDES)}
+{"".join(FRAMES)}
 </main>
 {HUD}
 <script>
@@ -464,4 +630,4 @@ page = f'''<title>עוד קצת ילדות למזכירות</title>
 </script>
 '''
 open(os.path.join(HERE, "deck.html"), "w", encoding="utf-8").write(page)
-print("deck.html", len(page) // 1024, "KB,", len(SLIDES), "slides")
+print("deck.html", len(page) // 1024, "KB,", len(FRAMES), "slides")
