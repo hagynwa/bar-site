@@ -355,22 +355,22 @@ slide(f'''
 
 # ------------------------------------------------------------------ 13 · research
 R = [
-    ("שינה", "Carter et al., JAMA Pediatrics, 2016<br>Falbe et al., Pediatrics, 2015", "ok", "אומת מול המאמר"),
-    ("מכשירים בחדר השינה", "AAP, Pediatrics, 2016", "mid", "הנוסח נבדק בעותק משני"),
-    ("קשב ולמידה", "Ward et al., JACR, 2017", "todo", "לבדיקה"),
-    ("מכונת הלייקים", "Sherman et al., Psychological Science, 2016", "todo", "לבדיקה"),
-    ("מצב רוח", "Riehm et al., JAMA Psychiatry, 2019", "todo", "לבדיקה"),
-    ("גיל הטלפון הראשון", "Barzilay et al., Pediatrics, 2025", "todo", "לבדיקה"),
+    ("שינה", "Carter et al., JAMA Pediatrics, 2016<br>Falbe et al., Pediatrics, 2015", "ok", "אומת"),
+    ("קשב ולמידה", "Nivins et al., Pediatrics Open Science, 2026<br>Ra et al., JAMA, 2018<br>Beland &amp; Murphy, Labour Economics, 2016", "ok", "אומת"),
+    ("מצב רוח והתנהגות", "Barzilay et al., Pediatrics, 2026<br>Riehm et al., JAMA Psychiatry, 2019<br>Xiao et al., JAMA, 2025", "ok", "אומת"),
+    ("בריונות ופגיעה ברשת", "Aizenkot &amp; Kashy-Rosenbaum, 2021<br><span dir='rtl'>הדוח השנתי של מוקד 105, 2025</span>", "ok", "אומת"),
+    ("ראייה", "Ha et al., JAMA Network Open, 2025", "ok", "אומת"),
+    ("חשיפה לתוכן מיני", "Common Sense Media, 2023", "mid", "סקר, לא עבר שיפוט"),
     ('"אבל לכולם יש"', "Bursztyn et al., 2024", "mid", "נייר עבודה"),
-    ("הנחיות משרד הבריאות", "ספטמבר 2026, כפי שדווח בערוץ 7 וב-Ynet", "mid", "דיווח עיתונאי"),
+    ("הנחיות משרד הבריאות", "ספטמבר 2026, כפי שדווח ב-Ynet", "mid", "דיווח עיתונאי"),
 ]
 rc = "".join(f'<div class="rcard fx up" style="--d:{.4 + i * .1:.2f}s"><h3>{t}</h3><p dir="{"rtl" if "משרד" in t else "ltr"}">{s}</p><span class="tag {k}">{lab}</span></div>' for i, (t, s, k, lab) in enumerate(R))
 slide(f'''
 <div class="pad">
   <p class="kicker fx up">הבסיס</p>
-  <h2 class="fx up" style="--d:.15s">לכל טענה יש מקור. <span class="hl">מה שעוד לא אומת, מסומן.</span></h2>
+  <h2 class="fx up" style="--d:.15s">לכל טענה יש מקור, <span class="hl">וכל מקור נבדק</span></h2>
   <div class="rgrid">{rc}</div>
-  <p class="src fx up" style="--d:1.4s"><b>אומת:</b> המספר נבדק מול המאמר עצמו. <b>לבדיקה:</b> מקור מועמד, והמספרים ייבדקו לפני שהסרטון עולה. כל מקור יופיע באתר ליד הסרטון שלו.</p>
+  <p class="src fx up" style="--d:1.4s"><b>אומת:</b> המספר נבדק מול המאמר או הדוח עצמו. שני מקורות ירדו אחרי הבדיקה: <span dir="ltr">Ward 2017</span> (שחזור נכשל) ו-<span dir="ltr">Sherman 2016</span> (לא מראה נזק). כל מקור יופיע באתר, ליד הסרטון שלו.</p>
 </div>''')
 
 # ------------------------------------------------------------------ 14 · the result
@@ -565,7 +565,7 @@ if HARMS:
 <div class="pad split">
   <div class="txt">
     <p class="kicker fx up">הבעיה · מה המחקר מצא</p>
-    <h2 class="fx up" style="--d:.15s">הנזק לא נגמר בשינה. <span class="hl">הוא נוגע בכל תחום בחיי הילד.</span></h2>
+    <h2 class="fx up" style="--d:.15s;font-size:64px">הנזק לא נגמר בשינה.<br><span class="hl">הוא נוגע בכל תחום בחיי הילד.</span></h2>
     <div class="hgrid">{over}</div>
   </div>
   <div class="vis">
