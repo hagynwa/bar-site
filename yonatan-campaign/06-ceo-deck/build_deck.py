@@ -440,6 +440,18 @@ slide(f'''
 </div>''', "last")
 
 # NEW-SLIDES-BEGIN
+# ------------------------------------------------------------------ thanks
+slide(f'''
+<div class="thanks-in">
+  <h2 class="thanks-word fx up"><span class="hl">תודה</span></h2>
+  <p class="thanks-sub fx up" style="--d:.6s">נשמח לשאלות, להערות ולכיוונים</p>
+  <div class="paper thanks-card fx pop" style="--d:1.1s;--r:-1.2deg"><i class="tape"></i>
+    <img src="media/parents-logo.webp" alt="הלוגו של הנהגת ההורים, בית ספר יונתן, צופים" width="640" height="365">
+  </div>
+</div>
+<div class="thanks-mark">{logo("thx")}</div>
+''', "cover thanks", key="thanks")
+
 # ------------------------------------------------------------------ more cheap guerrilla ideas
 IDEAS = [
     ("מדבקה על כל חבילה", "בנקודת הדואר: \"חיכיתם לחבילה? גם לסמארטפון אפשר לחכות\"", "#FECC0C"),
@@ -602,7 +614,7 @@ DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <filter id="wob" x="-6%" y="-20%" width="112%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 </defs></svg>'''
 ORDER = ["cover", "gate", "harms", "harms2", "harms3", "class", "lecture", "journey", "teasers", "guerrilla", "more", "hall", "pact", "logistics",
-         "channels", "chatbot", "people", "research", "result", "years", "open", "budget", "ask"]
+         "channels", "chatbot", "people", "research", "result", "years", "open", "budget", "ask", "thanks"]
 missing = [k for k in ORDER if k not in SLIDES]
 if missing:
     print("not built yet:", missing)
