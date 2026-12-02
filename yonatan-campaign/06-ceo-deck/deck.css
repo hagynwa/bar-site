@@ -167,7 +167,8 @@ p { margin: 0; }
 .grow { transform-box: fill-box; transform-origin: bottom; }
 
 /* 15 open decisions */
-.opens { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 40px; align-content: center; }
+.opens { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 40px; align-content: center; }
+.opens > .open { width: calc((100% - 80px) / 3); box-sizing: border-box; }
 .open { transform: rotate(var(--r)); display: flex; flex-direction: column; gap: 8px; min-height: 210px; padding-left: 110px; padding-top: 36px; }
 .open .q { position: absolute; left: 26px; top: 20px; width: 70px; height: 70px; border-radius: 50%; border: 5px solid var(--red); color: var(--red); display: grid; place-items: center; font: 800 44px/1 var(--display); filter: url(#wob); }
 .open h3 { font-size: 44px; } .open p { font: 400 33px/1.4 var(--text); color: var(--soft); }

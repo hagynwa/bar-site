@@ -328,7 +328,7 @@ slide(f'''
     <div class="node n2 fx pop" style="--d:.85s"><span class="ic">{ICON["chat"]}</span><b>קבוצות ההורים</b></div>
     <div class="node n3 fx pop" style="--d:1s"><span class="ic">{ICON["horn"]}</span><b>המזכירות</b></div>
     <div class="node n4 fx pop" style="--d:1.15s"><span class="ic">{ICON["star"]}</span><b>משפיעניות היישוב</b></div>
-    <div class="node n5 fx pop" style="--d:1.3s"><span class="ic">{ICON["bot"]}</span><b>צ'אטבוט</b>{stamp("פתוח: מה הוא עושה")}</div>
+    <div class="node n5 fx pop" style="--d:1.3s"><span class="ic">{ICON["bot"]}</span><b>צ'אטבוט</b></div>
   </div>
 </div>''')
 
@@ -400,12 +400,12 @@ slide(f'''
 
 # ------------------------------------------------------------------ 15 · open decisions
 O = [("מי חותם", "אילו שכבות, ומה הרף"), ("במי מתמקדים השנה", "השכבות שבהן הכי אפקטיבי להשפיע"), ("טלפון בסיסי בהנחה", "איזה ספק, ואילו מכשירים"),
-     ("הצ'אטבוט", "מי מפתח, ומי מפעיל"), ("התאריכים", "ערב ההורים ומועד החתימה"), ("התקציב", "כמה, ומאילו מקורות")]
+     ("התאריכים", "ערב ההורים ומועד החתימה"), ("התקציב", "כמה, ומאילו מקורות")]
 oc = "".join(f'<div class="paper open fx up" style="--d:{.4 + i * .15:.2f}s;--r:{r}deg"><i class="tape"></i><span class="q">?</span><h3>{t}</h3><p>{d}</p></div>' for i, ((t, d), r) in enumerate(zip(O, [-1.5, 1, -1, 1.5, -1, 1])))
 slide(f'''
 <div class="pad">
   <p class="kicker fx up">מה פתוח</p>
-  <h2 class="fx up" style="--d:.15s">זה שלד, לא תוכנית סגורה. <span class="hl">שש החלטות עוד פתוחות.</span></h2>
+  <h2 class="fx up" style="--d:.15s">זה שלד, לא תוכנית סגורה. <span class="hl">חמש החלטות עוד פתוחות.</span></h2>
   <div class="opens">{oc}</div>
 </div>''')
 
@@ -499,7 +499,7 @@ slide(f'''
       <li class="fx up" style="--d:.9s">שולח <b>תזכורות</b> להרצאה ולחתימה</li>
       <li class="fx up" style="--d:1.1s">מראה לנו <b>מה באמת מטריד</b> את ההורים</li>
     </ul>
-    <p class="src fx up" style="--d:1.4s">פתוח: מי מפתח ומפעיל, וכמה זה עולה. השיחה משמאל היא המחשה.</p>
+    <p class="src fx up" style="--d:1.4s">את הבוט בונה ומפעיל צוות הקמפיין. השיחה משמאל היא המחשה.</p>
   </div>
   <div class="vis">
     <div class="phone chatphone fx pop" style="--d:.3s"><div class="screen">
